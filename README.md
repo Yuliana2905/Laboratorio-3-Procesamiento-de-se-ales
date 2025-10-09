@@ -6,3 +6,32 @@
 ## ·Maria Camila Rodriguez
 ## ·Adriana Valentina Alarcon 
 ## Fecha: Octubre 2025
+
+# Introducción
+La voz humana es una señal compleja que contiene información fisiológica, emocional y lingüística. Su análisis mediante técnicas de procesamiento digital permite caracterizarla en términos de frecuencia, intensidad, brillo y estabilidad.
+En esta práctica se estudia la señal de voz de seis personas —tres hombres y tres mujeres— con el fin de identificar diferencias entre ambos géneros a partir de su espectro de frecuencias. Se utiliza Python y la librería Librosa para realizar la adquisición, análisis temporal y frecuencial, y la estimación de parámetros característicos como la frecuencia fundamental (F0), el brillo espectral, la intensidad, el jitter y el shimmer. A través de este análisis se busca comprender cómo los aspectos anatómicos y fisiológicos de las cuerdas vocales influyen en las propiedades espectrales de la voz, y cómo las herramientas digitales pueden emplearse para cuantificar dichas diferencias con fines clínicos o de diagnóstico.
+
+# Marco teorico
+## Señal de voz
+La voz es una señal acústica generada por la vibración de las cuerdas vocales al paso del aire exhalado desde los pulmones. Su forma y frecuencia dependen de factores anatómicos (longitud y tensión de las cuerdas vocales) y de las cavidades de resonancia. En el dominio temporal, la voz se observa como una onda periódica cuasiarmónica, mientras que en el dominio frecuencial presenta un conjunto de armónicos distribuidos en torno a una frecuencia fundamental.
+
+## Frecuencia fundamental (F0)
+Corresponde a la frecuencia más baja del espectro de la voz y representa el número de vibraciones por segundo de las cuerdas vocales. En promedio, las voces masculinas presentan valores entre 85 y 180 Hz, mientras que las femeninas se encuentran entre 165 y 255 Hz, debido a diferencias fisiológicas en la masa y longitud de las cuerdas vocales. Su análisis permite distinguir el tono de la voz y detectar posibles alteraciones vocales.
+
+## Transformada de Fourier
+La Transformada de Fourier (FFT) es una herramienta matemática que permite convertir una señal del dominio del tiempo al dominio de la frecuencia. Su aplicación en el análisis de la voz permite identificar los componentes espectrales y determinar la energía concentrada en cada rango de frecuencia, facilitando el estudio de las características tonales y tímbricas.
+
+## Brillo espectral (centroide espectral)
+El brillo o centroide espectral es una medida que indica qué tan “aguda” o “brillante” suena una voz. Se calcula como la media ponderada de las frecuencias, donde las amplitudes de los componentes espectrales actúan como pesos. Valores altos corresponden a voces con mayor energía en frecuencias altas, lo cual se asocia con voces femeninas o con mayor tensión glótica.
+
+## Intensidad o energía RMS
+La intensidad refleja la energía promedio de la señal y se calcula a partir de la raíz cuadrática media (Root Mean Square, RMS). Permite evaluar el volumen o potencia de la voz y está relacionada con el esfuerzo fonatorio.
+
+## Jitter y Shimmer
+El jitter y el shimmer son medidas de estabilidad vocal:
+Jitter: mide la variabilidad entre los periodos consecutivos de vibración de las cuerdas vocales (inestabilidad en la frecuencia).
+Shimmer: mide la variabilidad en la amplitud entre ciclos consecutivos (inestabilidad en la intensidad).
+Valores de jitter superiores al 1 % o de shimmer mayores al 3–5 % pueden indicar alteraciones en el control vocal o patologías laríngeas. Estas medidas son de gran importancia en el ámbito clínico para la evaluación de la calidad vocal.
+
+## La diferencia de fonación entre generos  
+Las diferencias entre las voces masculinas y femeninas se deben principalmente a las características anatómicas del aparato fonador. Los hombres suelen presentar frecuencias fundamentales más bajas y espectros con armónicos más densos, mientras que las mujeres presentan un brillo mayor y energía más concentrada en frecuencias altas. El análisis espectral permite visualizar estas diferencias y cuantificarlas objetivamente.
