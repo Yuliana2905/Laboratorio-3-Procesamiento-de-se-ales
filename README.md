@@ -169,6 +169,7 @@ o picos sucesivos).
 Medición del Shimmer (variación en la amplitud):
 - Detecte los picos de amplitud Ai en cada ciclo.
 - Obtenga el shimmer absoluto: Calcule el shimmer relativo (%)
+```
 
-
+```
 
