@@ -152,4 +152,18 @@ Despues la de las mujeres:
 ## Tabla con los datos de las señales: 
 <img width="567" height="209" alt="image" src="https://github.com/user-attachments/assets/00230032-4ccb-48a0-b991-58d94a0822da" />
 
+## PARTE B – Medición de Jitter y Shimmer
+Seleccione una de las grabaciones realizadas en la Parte A por cada género
+(una voz de hombre(Hombre 3) y una de mujer (mujer 1).
+Aplicamos un filtro pasa-banda en el rango de la voz (80–400 Hz para hombres, 150–500 Hz para mujeres) para eliminar ruido no deseado.
+Medición del Jitter (variación en la frecuencia fundamental):
+- Detectamos los periodos de vibración de la señal (usando cruces por cero
+o picos sucesivos).
+- Calcule los periodos Ti de la señal de voz.
+- Obtenga el jitter absoluto, Calcule el jitter relativo (%)
+Medición del Shimmer (variación en la amplitud):
+- Detecte los picos de amplitud Ai en cada ciclo.
+- Obtenga el shimmer absoluto: Calcule el shimmer relativo (%)
+
+
 
