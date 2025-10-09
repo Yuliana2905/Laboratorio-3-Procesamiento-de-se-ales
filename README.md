@@ -147,5 +147,7 @@ Despues la de las mujeres:
 
 ## Mujer 3 (Camila)
 <img width="440" height="316" alt="image" src="https://github.com/user-attachments/assets/cea9feda-57e2-4416-ad8c-8643ef11918c" />
-Por ultimo la tablas con los datos de las señales: 
+## Tabla con los datos de las señales: 
+<img width="567" height="209" alt="image" src="https://github.com/user-attachments/assets/00230032-4ccb-48a0-b991-58d94a0822da" />
+
 
