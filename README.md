@@ -139,6 +139,7 @@ Primero de los hombres
 ## Hombre 3 (Raul)
 <img width="439" height="318" alt="image" src="https://github.com/user-attachments/assets/20bbb246-c024-41a6-83c9-9f9136865a71" />
 Despues la de las mujeres:
+
 ## Mujer 1 (Valentina)
 <img width="443" height="311" alt="image" src="https://github.com/user-attachments/assets/2067a42e-b8f3-4c3f-a202-001526a7fe13" />
 
@@ -147,6 +148,7 @@ Despues la de las mujeres:
 
 ## Mujer 3 (Camila)
 <img width="440" height="316" alt="image" src="https://github.com/user-attachments/assets/cea9feda-57e2-4416-ad8c-8643ef11918c" />
+
 ## Tabla con los datos de las señales: 
 <img width="567" height="209" alt="image" src="https://github.com/user-attachments/assets/00230032-4ccb-48a0-b991-58d94a0822da" />
 
