@@ -170,36 +170,39 @@ Medición del Shimmer (variación en la amplitud):
 - Detecte los picos de amplitud Ai en cada ciclo.
 - Obtenga el shimmer absoluto: Calcule el shimmer relativo (%)
 ```
-# Funciones auxiliares
-def butter_bandpass(lowcut, highcut, fs, order=4):
-    nyq=0.5*fs
-    low, high=lowcut/nyq, highcut/nyq
-    b, a = butter(order, [low, high], btype='band')
-    return b, a
+def medir_jitter_shimmer_pyin(y, fs):
+    # Recortar silencio
+    y, _=librosa.effects.trim(y, top_db=30)
+    y=y / np.max(np.abs(y))
 
-def aplicar_filtro(y, fs, lowcut, highcut):
-    b, a=butter_bandpass(lowcut, highcut, fs)
-    return filtfilt(b, a, y)
+    # Estimar frecuencia fundamental (f0) y amplitud
+    f0, voiced_flag, voiced_probs = librosa.pyin(y, fmin=80, fmax=400)
+    f0 = f0[~np.isnan(f0)]  # quitar valores NaN
+    if len(f0) < 2:
+        return np.nan, np.nan
 
-def medir_jitter_shimmer(y, fs):
-    # Detectar picos
-    peaks, _=find_peaks(y, height=0)
-    tiempos=np.diff(peaks)/fs
-    amplitudes=y[peaks]
-    # Jitter
-    jitter_abs=np.mean(np.abs(np.diff(tiempos)))
-    jitter_rel=(jitter_abs / np.mean(tiempos))*100
-    # Shimmer
-    shimmer_abs=np.mean(np.abs(np.diff(amplitudes)))
-    shimmer_rel=(shimmer_abs / np.mean(amplitudes))*100
+    # Calcular periodos
+    T = 1 / f0
+
+    # Jitter relativo (%)
+    jitter_abs = np.mean(np.abs(np.diff(T)))
+    jitter_rel = (jitter_abs / np.mean(T)) * 100
+
+    # Shimmer relativo (%)
+    frame_length = 2048
+    hop_length = 512
+    rms = librosa.feature.rms(y=y, frame_length=frame_length, hop_length=hop_length)[0]
+    shimmer_abs = np.mean(np.abs(np.diff(rms)))
+    shimmer_rel = (shimmer_abs / np.mean(rms)) * 100
+
     return jitter_rel, shimmer_rel
 
+# Ejecuta en los elegidos
 for nombre, (low, high) in {"RAUL": (80, 400), "VALENTINA": (150, 500)}.items():
-    ruta = f"/{nombre}.wav"
-    print(f"\nAnalizado {ruta}")
-    y, fs=librosa.load(ruta, sr=None)
-    y_filtrada=aplicar_filtro(y, fs, low, high)
-    jitter, shimmer=medir_jitter_shimmer(y_filtrada, fs)
+    y, fs = librosa.load(f"/{nombre}.wav", sr=None)
+    y_filtrada = aplicar_filtro(y, fs, low, high)
+    jitter, shimmer = medir_jitter_shimmer_pyin(y_filtrada, fs)
+    print(f"\nAnalizado {nombre}.wav:")
     print(f"  Jitter relativo:  {jitter:.2f} %")
     print(f"  Shimmer relativo: {shimmer:.2f} %")
 ```
