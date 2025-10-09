@@ -82,8 +82,8 @@ def analizar_voz(nombre, ruta):
     # Cargar señal
     señal, fs=librosa.load(ruta, sr=None)
     duracion=len(señal)/fs
-    
-    # Gráfica en dominio del tiempo 
+
+    # Gráfica en dominio del tiempo
     plt.figure(figsize=(10, 3))
     librosa.display.waveshow(señal, sr=fs)
     plt.title(f"Onda temporal - {nombre}")
@@ -91,44 +91,4 @@ def analizar_voz(nombre, ruta):
     plt.ylabel("Amplitud")
     plt.show()
 
-    # Transformada de Fourier
-    fft = np.fft.fft(señal)
-    freqs = np.fft.fftfreq(len(fft), 1/fs)
-    magnitud = np.abs(fft)
-    idx = np.where(freqs >= 0)
-
-    plt.figure(figsize=(8, 3))
-    plt.plot(freqs[idx], magnitud[idx])
-    plt.title(f"Espectro de Frecuencia - {nombre}")
-    plt.xlabel("Frecuencia [Hz]")
-    plt.ylabel("Magnitud")
-    plt.show()
-
-    # Frecuencia fundamental (F0)
-    f0, _, _=librosa.pyin(señal, fmin=80, fmax=400)
-    f0_mean=np.nanmean(f0)
-    #  Brillo (centroide espectral)
-    brillo=np.mean(librosa.feature.spectral_centroid(y=señal, sr=fs))
-    # Intensidad (energía RMS)
-    intensidad=np.mean(librosa.feature.rms(y=señal))
-
-    return {
-        "Nombre":nombre,
-        "Frecuencia_muestreo":fs,
-        "Duración_s":round(duracion, 2),
-        "F0_Hz":round(f0_mean, 2),
-        "Brillo_Hz":round(brillo, 2),
-        "Intensidad_RMS":round(intensidad, 5)
-    }
-
-# Analizar todas las grabaciones
-resultados = []
-for nombre, ruta in rutas.items():
-    print(f"Graficas {nombre}...")
-    resultados.append(analizar_voz(nombre, ruta))
-
-#  Tabla de resultados
-tabla = pd.DataFrame(resultados)
-print("\n Resultados de las señales ")
-display(tabla)
 ```
