@@ -119,6 +119,14 @@ def analizar_voz(nombre, ruta):
         "Brillo_Hz":round(brillo, 2),
         "Intensidad_RMS":round(intensidad, 5)
     }
+# Analizar todas las grabaciones
+resultados = []
+for nombre, ruta in rutas.items():
+    print(f"Graficas {nombre}...")
+    resultados.append(analizar_voz(nombre, ruta))
 
-
+#  Tabla de resultados
+tabla = pd.DataFrame(resultados)
+print("\n Resultados de las señales ")
+display(tabla)
 ```
