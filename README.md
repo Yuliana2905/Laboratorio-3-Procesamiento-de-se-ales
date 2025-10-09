@@ -133,8 +133,21 @@ display(tabla)
 Obteniendo asi las siguientes graficas: 
 Primero de los hombres
 ## Hombre 1 (Charlie) 
+
 <img width="458" height="325" alt="image" src="https://github.com/user-attachments/assets/9ef65583-1a3c-472f-96eb-cab5c47d1eef" />
 ## Hombre 2 (Kevin)
+
 <img width="443" height="315" alt="image" src="https://github.com/user-attachments/assets/f09a21be-83f1-4e0b-8116-3996220ea403" />
 ## Hombre 3 (Raul)
+
 <img width="439" height="318" alt="image" src="https://github.com/user-attachments/assets/20bbb246-c024-41a6-83c9-9f9136865a71" />
+
+Despues la de las mujeres 
+## Mujer 1 (Valentina)
+<img width="443" height="311" alt="image" src="https://github.com/user-attachments/assets/2067a42e-b8f3-4c3f-a202-001526a7fe13" />
+
+## Mujer 2 (Yuliana)
+<img width="438" height="318" alt="image" src="https://github.com/user-attachments/assets/b239375b-3832-48c0-97ef-f2c0fe472aa9" />
+
+## Mujer 3 (Camila)
+<img width="440" height="316" alt="image" src="https://github.com/user-attachments/assets/cea9feda-57e2-4416-ad8c-8643ef11918c" />
