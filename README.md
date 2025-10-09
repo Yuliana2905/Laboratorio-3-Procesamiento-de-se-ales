@@ -35,3 +35,100 @@ Valores de jitter superiores al 1 % o de shimmer mayores al 3–5 % pueden indic
 
 ## La diferencia de fonación entre generos  
 Las diferencias entre las voces masculinas y femeninas se deben principalmente a las características anatómicas del aparato fonador. Los hombres suelen presentar frecuencias fundamentales más bajas y espectros con armónicos más densos, mientras que las mujeres presentan un brillo mayor y energía más concentrada en frecuencias altas. El análisis espectral permite visualizar estas diferencias y cuantificarlas objetivamente.
+
+# Objetivos:
+- Capturar y procesar señales de voz masculinas y femeninas.
+- Aplicar la Transformada de Fourier como herramienta de análisis espectral de la
+voz.
+- Extraer parámetros característicos de la señal de voz: frecuencia fundamental,
+frecuencia media, brillo, intensidad, jitter y shimmer.
+- Comparar las diferencias principales entre señales de voz de hombres y mujeres
+a partir de su análisis en frecuencia.
+- Desarrollar conclusiones sobre el comportamiento espectral de la voz humana
+en función del género. 
+
+# Procedimiento y resultados: 
+## PARTE A Adquisición de las señales de voz
+Se Grabaron con un micrófono la misma frase corta (aprox. 4 segundos) en 6
+personas distintas: 3 hombres y 3 mujeres.
+Guardamos cada archivo de voz en formato .wav con un nombre identificador
+claro (ejemplo: CAMILA.wav, RAUL.wav).
+Importamos las señales de voz en Python y graficarlas en el dominio del tiempo.
+Calculamos la Transformada de Fourier de cada señal y graficamos su espectro de
+magnitudes frecuenciales.
+Identificar y reportar las siguientes características de cada señal en una tabla:
+a. Frecuencia fundamental.
+b. Frecuencia media.
+c. Brillo.
+d. Intensidad (energía)
+```# Librerias usadas
+import numpy as np
+import matplotlib.pyplot as plt
+import librosa
+import librosa.display
+import pandas as pd
+from scipy.signal import find_peaks, butter, filtfilt
+#  Rutas de los audios
+rutas = {
+    "CHARLIE":"/CHARLIE.wav",
+    "KEVIN":"/KEVIN.wav",
+    "RAUL":"/RAUL.wav",
+    "VALENTINA":"/VALENTINA.wav",
+    "YULIANA":"/YULIANA.wav",
+    "CAMILA":"/CAMILA.wav"
+}
+# Función para análisis
+def analizar_voz(nombre, ruta):
+    # Cargar señal
+    señal, fs=librosa.load(ruta, sr=None)
+    duracion=len(señal)/fs
+    
+    # Gráfica en dominio del tiempo 
+    plt.figure(figsize=(10, 3))
+    librosa.display.waveshow(señal, sr=fs)
+    plt.title(f"Onda temporal - {nombre}")
+    plt.xlabel("Tiempo [s]")
+    plt.ylabel("Amplitud")
+    plt.show()
+
+    # Transformada de Fourier
+    fft = np.fft.fft(señal)
+    freqs = np.fft.fftfreq(len(fft), 1/fs)
+    magnitud = np.abs(fft)
+    idx = np.where(freqs >= 0)
+
+    plt.figure(figsize=(8, 3))
+    plt.plot(freqs[idx], magnitud[idx])
+    plt.title(f"Espectro de Frecuencia - {nombre}")
+    plt.xlabel("Frecuencia [Hz]")
+    plt.ylabel("Magnitud")
+    plt.show()
+
+    # Frecuencia fundamental (F0)
+    f0, _, _=librosa.pyin(señal, fmin=80, fmax=400)
+    f0_mean=np.nanmean(f0)
+    #  Brillo (centroide espectral)
+    brillo=np.mean(librosa.feature.spectral_centroid(y=señal, sr=fs))
+    # Intensidad (energía RMS)
+    intensidad=np.mean(librosa.feature.rms(y=señal))
+
+    return {
+        "Nombre":nombre,
+        "Frecuencia_muestreo":fs,
+        "Duración_s":round(duracion, 2),
+        "F0_Hz":round(f0_mean, 2),
+        "Brillo_Hz":round(brillo, 2),
+        "Intensidad_RMS":round(intensidad, 5)
+    }
+
+# Analizar todas las grabaciones
+resultados = []
+for nombre, ruta in rutas.items():
+    print(f"Graficas {nombre}...")
+    resultados.append(analizar_voz(nombre, ruta))
+
+#  Tabla de resultados
+tabla = pd.DataFrame(resultados)
+print("\n Resultados de las señales ")
+display(tabla)
+```
