@@ -203,4 +203,6 @@ for nombre, (low, high) in {"RAUL": (80, 400), "VALENTINA": (150, 500)}.items():
     print(f"  Jitter relativo:  {jitter:.2f} %")
     print(f"  Shimmer relativo: {shimmer:.2f} %")
 ```
+## Resultado de el shimmer y Jitter 
+<img width="234" height="128" alt="image" src="https://github.com/user-attachments/assets/aa73b006-64c0-4814-a141-56c6e6f40085" />
 
