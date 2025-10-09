@@ -170,6 +170,37 @@ Medición del Shimmer (variación en la amplitud):
 - Detecte los picos de amplitud Ai en cada ciclo.
 - Obtenga el shimmer absoluto: Calcule el shimmer relativo (%)
 ```
+# Funciones auxiliares
+def butter_bandpass(lowcut, highcut, fs, order=4):
+    nyq=0.5*fs
+    low, high=lowcut/nyq, highcut/nyq
+    b, a = butter(order, [low, high], btype='band')
+    return b, a
 
+def aplicar_filtro(y, fs, lowcut, highcut):
+    b, a=butter_bandpass(lowcut, highcut, fs)
+    return filtfilt(b, a, y)
+
+def medir_jitter_shimmer(y, fs):
+    # Detectar picos
+    peaks, _=find_peaks(y, height=0)
+    tiempos=np.diff(peaks)/fs
+    amplitudes=y[peaks]
+    # Jitter
+    jitter_abs=np.mean(np.abs(np.diff(tiempos)))
+    jitter_rel=(jitter_abs / np.mean(tiempos))*100
+    # Shimmer
+    shimmer_abs=np.mean(np.abs(np.diff(amplitudes)))
+    shimmer_rel=(shimmer_abs / np.mean(amplitudes))*100
+    return jitter_rel, shimmer_rel
+
+for nombre, (low, high) in {"RAUL": (80, 400), "VALENTINA": (150, 500)}.items():
+    ruta = f"/{nombre}.wav"
+    print(f"\nAnalizado {ruta}")
+    y, fs=librosa.load(ruta, sr=None)
+    y_filtrada=aplicar_filtro(y, fs, low, high)
+    jitter, shimmer=medir_jitter_shimmer(y_filtrada, fs)
+    print(f"  Jitter relativo:  {jitter:.2f} %")
+    print(f"  Shimmer relativo: {shimmer:.2f} %")
 ```
 
