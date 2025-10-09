@@ -9,6 +9,7 @@
 
 # Introducción
 La voz humana es una señal compleja que contiene información fisiológica, emocional y lingüística. Su análisis mediante técnicas de procesamiento digital permite caracterizarla en términos de frecuencia, intensidad, brillo y estabilidad.
+
 En esta práctica se estudia la señal de voz de seis personas —tres hombres y tres mujeres— con el fin de identificar diferencias entre ambos géneros a partir de su espectro de frecuencias. Se utiliza Python y la librería Librosa para realizar la adquisición, análisis temporal y frecuencial, y la estimación de parámetros característicos como la frecuencia fundamental (F0), el brillo espectral, la intensidad, el jitter y el shimmer. A través de este análisis se busca comprender cómo los aspectos anatómicos y fisiológicos de las cuerdas vocales influyen en las propiedades espectrales de la voz, y cómo las herramientas digitales pueden emplearse para cuantificar dichas diferencias con fines clínicos o de diagnóstico.
 
 # Marco teorico
@@ -51,11 +52,14 @@ en función del género.
 ## PARTE A Adquisición de las señales de voz
 Se Grabaron con un micrófono la misma frase corta (aprox. 4 segundos) en 6
 personas distintas: 3 hombres y 3 mujeres.
+
 Guardamos cada archivo de voz en formato .wav con un nombre identificador
 claro (ejemplo: CAMILA.wav, RAUL.wav).
+
 Importamos las señales de voz en Python y graficarlas en el dominio del tiempo.
 Calculamos la Transformada de Fourier de cada señal y graficamos su espectro de
 magnitudes frecuenciales.
+
 Identificar y reportar las siguientes características de cada señal en una tabla:
 a. Frecuencia fundamental.
 b. Frecuencia media.
@@ -161,6 +165,7 @@ Medición del Jitter (variación en la frecuencia fundamental):
 o picos sucesivos).
 - Calcule los periodos Ti de la señal de voz.
 - Obtenga el jitter absoluto, Calcule el jitter relativo (%)
+  
 Medición del Shimmer (variación en la amplitud):
 - Detecte los picos de amplitud Ai en cada ciclo.
 - Obtenga el shimmer absoluto: Calcule el shimmer relativo (%)
