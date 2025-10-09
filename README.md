@@ -130,3 +130,11 @@ tabla = pd.DataFrame(resultados)
 print("\n Resultados de las señales ")
 display(tabla)
 ```
+Obteniendo asi las siguientes graficas: 
+Primero de los hombres
+## Hombre 1 (Charlie) 
+<img width="458" height="325" alt="image" src="https://github.com/user-attachments/assets/9ef65583-1a3c-472f-96eb-cab5c47d1eef" />
+## Hombre 2 (Kevin)
+<img width="443" height="315" alt="image" src="https://github.com/user-attachments/assets/f09a21be-83f1-4e0b-8116-3996220ea403" />
+## Hombre 3 (Raul)
+<img width="439" height="318" alt="image" src="https://github.com/user-attachments/assets/20bbb246-c024-41a6-83c9-9f9136865a71" />
