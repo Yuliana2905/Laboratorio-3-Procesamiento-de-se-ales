@@ -226,4 +226,36 @@ for nombre, (low, high) in {"RAUL": (80, 400), "VALENTINA": (150, 500)}.items():
 <img width="230" height="124" alt="image" src="https://github.com/user-attachments/assets/03a62243-38cf-41ff-ae44-d9512db0bf36" />
 
 
-## PARTE C – Comparación y conclusiones 
+## PARTE C – Comparación y conclusiones
+Comparacion de los resultados obtenidos entre las voces masculinas y femeninas.  
+### ¿Qué diferencias se observan en la frecuencia fundamental? 
+-Al analizar los valores obtenidos, observamos que las voces masculinas (Charlie, Kevin y Raúl) tienen una frecuencia fundamental con un promedio entre 83 y 85 Hz, mientras que las voces femeninas (Valentina, Yuliana y Camila) se encuentran en un rango más alto, entre 101 y 110 Hz.
+Esto evidencia una diferencia clara entre ambos grupos, ya que la frecuencia fundamental está directamente relacionada con el tono percibido de la voz: a mayor frecuencia, el tono es más agudo.
+En este caso, las mujeres presentan una frecuencia fundamental más elevada debido a que sus cuerdas vocales son más cortas y delgadas, lo que genera vibraciones más rápidas. En cambio, los hombres tienen cuerdas vocales más largas y gruesas, por lo que las vibraciones son más lentas y el tono resultante es más grave.
+Estas diferencias fisiológicas explican por qué las voces femeninas suenan más agudas y las masculinas más graves, y además concuerdan con los valores teóricos promedio que se manejan para cada género.
+
+### ¿Qué otras diferencias notan en términos de brillo, media o intensidad? 
+-En cuanto al brillo de las voces femeninas muestran valores más altos (entre 3350 y 4222 Hz) que las masculinas (entre 2695 y 3654 Hz). Esto significa que las voces de las mujeres poseen mayor presencia de componentes en altas frecuencias, lo que les da un timbre más claro, agudo y “brillante”.
+Por el contrario, las voces masculinas tienden a concentrar más energía en las frecuencias bajas, lo que genera un sonido más opaco o profundo.
+La frecuencia media también refleja este comportamiento: las mujeres tienen una mayor concentración de energía en frecuencias superiores, mientras que los hombres presentan un espectro más concentrado en las zonas graves.
+Respecto a la intensidad (RMS), se nota que las voces masculinas presentan valores más altos (alrededor de 0.05) en comparación con las femeninas (entre 0.03 y 0.04). Esto indica que las voces de los hombres tienen mayor potencia acústica y energía promedio, lo que puede deberse tanto a la anatomía del aparato fonador como a la forma en que proyectan la voz durante la grabación.
+Las voces femeninas son más agudas, brillantes y con menos intensidad, mientras que las masculinas son más graves, potentes y estables en frecuencia.
+
+
+### -Redactar conclusiones sobre el comportamiento de la voz en hombres y mujeres a partir de los análisis realizados. 
+-las voces femeninas se caracterizan por tener una frecuencia fundamental más alta, mayor brillo y menor intensidad, mientras que las voces masculinas presentan una frecuencia más baja, menor brillo y mayor energía.
+Los valores de jitter y shimmer mostraron ligeras variaciones que, aunque están por encima del rango ideal, representan condiciones reales de grabación y producción vocal.
+Este laboratorio permitió entender de manera práctica cómo las diferencias anatómicas y fisiológicas entre hombres y mujeres se reflejan directamente en las propiedades espectrales de la voz, y cómo el análisis digital puede utilizarse para evaluar y comparar su comportamiento desde un enfoque biomédico y técnico.
+
+
+### -Importancia clínica del jitter y shimmer en el análisis de la voz.
+-En el análisis de estabilidad vocal, se obtuvieron los siguientes resultados:
+
+Raúl: Jitter relativo de 1.93 % y Shimmer relativo de 11.63 %.
+
+Valentina: Jitter relativo de 2.72 % y Shimmer relativo de 13.14 %.
+
+Estos valores son un poco más altos que los rangos típicos de una voz completamente estable (jitter < 1 %, shimmer < 5 %). Esto indica que existe cierta variabilidad en la frecuencia y la amplitud de la señal de voz, que puede deberse a factores como ruido ambiental, movimientos del hablante o incluso pequeñas irregularidades en la fonación.
+El hecho de que la voz femenina tenga valores más altos puede relacionarse con su frecuencia fundamental más elevada, ya que una vibración más rápida de las cuerdas vocales puede generar una ligera inestabilidad natural.
+
+Desde el punto de vista clínico, el jitter y el shimmer son parámetros muy importantes, ya que permiten evaluar la calidad y estabilidad de la voz. Un aumento significativo de estos valores puede indicar trastornos fonatorios, disfonías o fatiga vocal. Por eso, su análisis es muy útil en aplicaciones biomédicas, especialmente en la evaluación de la salud de las cuerdas vocales.
