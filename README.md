@@ -50,7 +50,7 @@ en función del género.
 
 # Procedimiento y resultados: 
 ## PARTE A Adquisición de las señales de voz
-Se Grabaron con un micrófono la misma frase corta "Ingenieria Biomedica diseñando salud, construllendo esperanza" (aprox. 4 segundos) en 6
+Se Grabaron con un micrófono la misma frase corta "Ingenieria Biomedica diseñando salud, construllendo esperanza" (aproximadamente de 4 segundos) en 6
 personas distintas: 3 hombres y 3 mujeres.
 
 
