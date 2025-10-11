@@ -50,8 +50,9 @@ en función del género.
 
 # Procedimiento y resultados: 
 ## PARTE A Adquisición de las señales de voz
-Se Grabaron con un micrófono la misma frase corta (aprox. 4 segundos) en 6
+Se Grabaron con un micrófono la misma frase corta "Ingenieria Biomedica diseñando salud, construllendo esperanza" (aprox. 4 segundos) en 6
 personas distintas: 3 hombres y 3 mujeres.
+
 
 Guardamos cada archivo de voz en formato .wav con un nombre identificador
 claro (ejemplo: CAMILA.wav, RAUL.wav).
