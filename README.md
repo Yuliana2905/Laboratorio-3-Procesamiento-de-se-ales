@@ -138,23 +138,35 @@ Obteniendo asi las siguientes graficas:
 Primero de los hombres
 ## Hombre 1 (Charlie) 
 <img width="458" height="325" alt="image" src="https://github.com/user-attachments/assets/9ef65583-1a3c-472f-96eb-cab5c47d1eef" />
-## Hombre 2 (Kevin)
+
+
+##  Hombre 2 (Kevin)
 <img width="443" height="315" alt="image" src="https://github.com/user-attachments/assets/f09a21be-83f1-4e0b-8116-3996220ea403" />
-## Hombre 3 (Raul)
+
+
+##  Hombre 3 (Raul)
 <img width="439" height="318" alt="image" src="https://github.com/user-attachments/assets/20bbb246-c024-41a6-83c9-9f9136865a71" />
 Despues la de las mujeres:
 
 ## Mujer 1 (Valentina)
 <img width="443" height="311" alt="image" src="https://github.com/user-attachments/assets/2067a42e-b8f3-4c3f-a202-001526a7fe13" />
 
+
+
 ## Mujer 2 (Yuliana)
 <img width="438" height="318" alt="image" src="https://github.com/user-attachments/assets/b239375b-3832-48c0-97ef-f2c0fe472aa9" />
+
+
 
 ## Mujer 3 (Camila)
 <img width="440" height="316" alt="image" src="https://github.com/user-attachments/assets/cea9feda-57e2-4416-ad8c-8643ef11918c" />
 
+
+
 ## Tabla con los datos de las señales: 
 <img width="567" height="209" alt="image" src="https://github.com/user-attachments/assets/00230032-4ccb-48a0-b991-58d94a0822da" />
+
+
 
 ## PARTE B – Medición de Jitter y Shimmer
 Seleccione una de las grabaciones realizadas en la Parte A por cada género
@@ -206,6 +218,9 @@ for nombre, (low, high) in {"RAUL": (80, 400), "VALENTINA": (150, 500)}.items():
     print(f"  Jitter relativo:  {jitter:.2f} %")
     print(f"  Shimmer relativo: {shimmer:.2f} %")
 ```
+
+
+
 ## Resultado de el shimmer y Jitter 
 <img width="230" height="124" alt="image" src="https://github.com/user-attachments/assets/03a62243-38cf-41ff-ae44-d9512db0bf36" />
 
